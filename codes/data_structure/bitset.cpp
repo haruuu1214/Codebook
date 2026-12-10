@@ -1,9 +1,12 @@
-#pragma GCC target("popcnt")
-// 15 = 1111
-bitset <10> bit(15);                // 宣告長度 = 10 的 bitset
-cout << bit.count() << "\n";        // 回傳幾個 1
-cout << bit.none() << "\n";         // 回傳是否全為 0
-cout << bit.any() << "\n";          // 回傳是否有 1
-cout << bit._Find_first() << "\n";  // 回傳第一個 bit = 1 的位置
+#pragma GCC optimize("O3,unroll-loops")
+#include <bits/stdc++.h>
+#pragma GCC target("sse4.2,avx2,popcnt")
+b.flip();
+b.count()
+b.none()         // 是否全為 0
+b.any()          // 是否有 1
+b._Find_first()  // 第一個 bit = 1 的位置
 int x = 2;
-cout << bit._Find_next(x) << "\n";  // 回傳 x 後，第一個 bit = 1 的位置
+b._Find_next(x)  // 回傳 x 後，第 1 個 bit = 1 的位置
+
+__builtin_popcount(114514)

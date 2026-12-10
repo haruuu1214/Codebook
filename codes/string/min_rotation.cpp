@@ -1,3 +1,4 @@
+// 把序列 a 當成一個環，在所有 n 種循環旋轉中找出字典序最小的那一個
 int minRotation(const vector<int>& a) {
     int n = a.size(), i = 0, j = 1, k = 0;
     while (i < n && j < n && k < n) {

@@ -1,4 +1,15 @@
-// mul, add, sub, Pow
+const int mod = 998244353;
+const int G = 3;
+const int N = 1 << 21;
+int add(int x, int y) { x += y; return x >= mod ? x - mod : x; }
+int sub(int x, int y) { x -= y; return x < 0 ? x + mod : x; }
+int mul(int x, int y) { return 1LL * x * y % mod; }
+int Pow(int a, long long b) {
+    int r = 1;
+    for (a %= mod; b; b >>= 1, a = mul(a, a))
+        if (b & 1) r = mul(r, a);
+    return r;
+}
 struct NTT {
 	int w[N];
 	NTT() {
@@ -31,3 +42,14 @@ struct NTT {
 		}
 	}
 } ntt;
+typedef vector<int> Poly;
+// 多項式乘法（NTT），結果只保留前 bound 項
+Poly Mul(Poly a, Poly b, int bound = N) {
+	int m = sz(a) + sz(b) - 1, n = 1;
+	while (n < m) n <<= 1;
+	a.resize(n), b.resize(n);
+	ntt(a), ntt(b);
+	for (int i = 0; i < n; ++i) a[i] = mul(a[i], b[i]);
+	ntt(a, true), a.resize(min(m, bound));
+	return a;
+}

@@ -1,34 +1,32 @@
 struct DSU {
-	vector<int> parent, size, tag;
-	vector<tuple<int, int, int, int, int>> history;
-	DSU(int n) {
-        parent.resize(n + 1);
-        size.resize(n + 1, 1);
-        tag.resize(n + 1, 0);
-        iota(all(parent), 0);
-	}
-	int find(int x) {
-        if (parent[x] == x) return x;
-        return find(parent[x]);
-	}
-	bool merge(int x, int y) {
+    // 把 y 接到 x 底下；base 是合併當下的 tag[x]
+    struct Op { int x, y, base; };
+    vector<int> par, sz, tag;
+    vector<Op> stk;
+    DSU(int n) : par(n + 1), sz(n + 1, 1), tag(n + 1, 0) {
+        iota(par.begin(), par.end(), 0);
+    }
+    int find(int x) const {
+        while (par[x] != x) x = par[x];
+        return x;
+    }
+    bool merge(int x, int y) {
         x = find(x), y = find(y);
         if (x == y) return false;
-        if (size[x] < size[y]) swap(x, y);
-        history.pb({x, y, parent[y], tag[x], size[x]});
-        parent[y] = x;
-        size[x] += size[y];
+        if (sz[x] < sz[y]) swap(x, y);
+        stk.push_back({x, y, tag[x]});
+        par[y] = x;
+        sz[x] += sz[y];
         return true;
-	}
-	void add_tag(int head, int val) {
-        tag[head] += val;
-	}
-	void undo() {
-        auto [px, py, parent_py, base, sz_x] = history.back();
-        parent[py] = parent_py;
-        size[px] = sz_x;
-        int delta = tag[px] - base;
-        tag[py] += delta;
-        history.pop_back();
-	}
+    }
+    void add(int x, int val) { tag[find(x)] += val; }
+    void undo() {
+        auto [x, y, base] = stk.back();
+        stk.pop_back();
+        par[y] = y;
+        sz[x] -= sz[y];
+        tag[y] += tag[x] - base;
+    }
+    int snapshot() const { return stk.size(); }
+    void rollback(int t) { while ((int)stk.size() > t) undo(); }
 };

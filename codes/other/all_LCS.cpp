@@ -9,5 +9,8 @@ void all_lcs(string s, string t) { // 0-base
         // LCS(s[0, a], t[b, c]) = 
         // c - b + 1 - sum([h[i] >= b] | i <= c)
         // h[i] might become -1 !!
+        int cnt = 0;
+        for (int i = b; i <= c; ++i) cnt += (h[i] >= b);  // i < b 時 h[i] ≤ i < b，不用算
+        int lcs = c - b + 1 - cnt;
     }
 }

@@ -65,6 +65,14 @@
 \setlength{\columnseprule}{0pt} % no rule between columns
 
 % **************************************************
+% Header and Footer (applied to every page via \pagestyle{fancy})
+% **************************************************
+\fancyhf{}
+\fancyhead[L]{\UniversityName{} - \TeamName}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% **************************************************
 % Fonts
 % **************************************************
 \setromanfont[Path=fonts/]{times new roman.ttf}[

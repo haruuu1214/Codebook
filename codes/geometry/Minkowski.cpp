@@ -1,3 +1,16 @@
+// 1. 判斷兩個凸多邊形是否相交
+// vector<Pt> negB;
+// for (auto p : B) negB.pb(Pt(0, 0) - p);   // 取 -B
+// auto D = minkowski(A, negB);
+// 原點在 D 內（含邊界）⇔ A 與 B 相交
+// bool hit = point_in_convex(D, Pt(0, 0));
+// 2. 兩個凸多邊形之間的最短距離
+// auto D = minkowski(A, negB);
+// double dist = point_in_convex(D, Pt(0, 0)) ? 0 : dist_point_to_polygon(D, Pt(0, 0));
+// 3. 把 B 沿著 A 拖一圈，問點 q 會不會被掃到
+// auto C = minkowski(A, B);
+// bool covered = point_in_convex(C, q);
+// O((N + M)log(N + M))
 auto minkowski(vector<Pt> a, vector<Pt> b) {
   a = convex_hull(a), b = convex_hull(b);
   int n = sz(a), m = sz(b);

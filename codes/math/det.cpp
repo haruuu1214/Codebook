@@ -1,6 +1,6 @@
-ll Det(vector <vector <ll>> a) {
+int Det(vector<vector<int>> a) {
 	int n = a.size();
-	ll det = 1;
+	int det = 1;
 	for (int i = 0; i < n; ++i) {
 		if (!a[i][i]) {
 			det = -det;
@@ -12,11 +12,11 @@ ll Det(vector <vector <ll>> a) {
 			if (!a[i][i]) return 0;
 		}
 		det = det * a[i][i] % mod;
-		ll mul = mpow(a[i][i], mod - 2);
+		int mul = mpow(a[i][i], mod - 2);
 		for (int j = 0; j < n; ++j)
 			a[i][j] = a[i][j] * mul % mod;
 		for (int j = 0; j < n; ++j) if (i ^ j) {
-			ll mul = a[j][i];
+			int mul = a[j][i];
 			for (int k = 0; k < n; ++k) {
 				a[j][k] -= a[i][k] * mul % mod;
 				if (a[j][k] < 0) a[j][k] += mod;

@@ -1,6 +1,4 @@
-// S: 點集（排序、去重）
-// dirs[i]: 所有 p > S[i] 的向量 p - S[i]，依極角排序
-// 這些向量都落在半平面 (x > 0 或 x == 0 && y > 0)，所以用外積比較是合法的全序
+// 數三角形
 vector<Pt> S;
 vector<vector<Pt>> dirs;
 int id(Pt p) { return lower_bound(all(S), p) - S.begin(); }
@@ -12,7 +10,6 @@ void init(vector<Pt> pts) {
     sort(all(dirs[i]), [](Pt u, Pt v) { return (u ^ v) > 0; });
   }
 }
-// q 必須在 S 裡；在所有 p > q 中，數 (d ^ (p - q)) < 0 與 == 0 的個數
 pair<int, int> cnt(Pt q, Pt d) {
   auto &v = dirs[id(q)];
   auto cmp = [](Pt u, Pt w) { return (u ^ w) > 0; };

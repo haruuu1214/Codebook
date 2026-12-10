@@ -2,13 +2,13 @@ vector<int> G[N];
 int spfa(int n, int s, int t) {
 	vector<int> dis(n, INT_MAX), cnt(n);
 	vector<bool> inq(n);
-	queue<int> q;
-	q.push(s);
+	queue<int> Q;
+	Q.push(s);
 	dis[s] = 0;
 	inq[s] = true;
-	while (q.size()) {
-		int u = q.front();
-		q.pop();
+	while (Q.size()) {
+		int u = Q.front();
+		Q.pop();
 		cnt[u]++;
 		if (cnt[u] == n) // negative cycle
 			return INT_MAX;
@@ -18,7 +18,7 @@ int spfa(int n, int s, int t) {
 				dis[v] = dis[u] + w;
 				if (!inq[v]) {
 					inq[v] = true;
-					q.push(v);
+					Q.push(v);
 				}
 			}
 		}
