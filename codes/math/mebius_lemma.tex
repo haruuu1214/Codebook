@@ -1,0 +1,67 @@
+% ================= 核心恆等式 =================
+$$
+[\gcd(i,j)=1] = \sum\limits_{d \mid \gcd(i,j)} \mu(d)
+$$
+
+\begin{itemize}
+    \item $[P]$：艾佛森括號，條件 $P$ 成立時為 $1$，否則為 $0$
+    \item $\mu(d)$：莫比烏斯函數。$d=1$ 時為 $1$；$d$ 有平方因子時為 $0$；$d$ 為 $r$ 個相異質數的乘積時為 $(-1)^r$
+\end{itemize}
+
+% ================= 約數形式反演 =================
+$$
+F(n) = \sum\limits_{d \mid n} f(d)
+\iff
+f(n) = \sum\limits_{d \mid n} \mu(d)\, F\!\left(\frac{n}{d}\right)
+$$
+
+\begin{itemize}
+    \item $f(n)$：要求的函數（通常是「恰好」的情況）
+    \item $F(n)$：$f$ 對 $n$ 的所有約數求和（通常是「至少」或「整除」的情況，比較好算）
+\end{itemize}
+
+% ================= 倍數形式反演 =================
+$$
+F(d) = \sum\limits_{d \mid n} f(n)
+\iff
+f(d) = \sum\limits_{d \mid n} \mu\!\left(\frac{n}{d}\right) F(n)
+$$
+
+\begin{itemize}
+    \item $f(d)$：gcd 恰好為 $d$ 的數量
+    \item $F(d)$：gcd 為 $d$ 的倍數的數量（也就是兩數都被 $d$ 整除，比較好算）
+\end{itemize}
+
+% ================= gcd 恰為 k 的數對計數 =================
+$$
+\sum\limits_{x=1}^{n} \sum\limits_{y=1}^{m} [\gcd(x,y)=k]
+= \sum\limits_{d=1}^{\min(n',m')} \mu(d) \left\lfloor \frac{n'}{d} \right\rfloor \left\lfloor \frac{m'}{d} \right\rfloor,
+\quad n' = \left\lfloor \frac{n}{k} \right\rfloor,\ m' = \left\lfloor \frac{m}{k} \right\rfloor
+$$
+
+\begin{itemize}
+    \item $n, m$：$x$ 與 $y$ 的上界
+    \item $k$：要求的 gcd 值
+    \item $\left\lfloor \frac{n'}{d} \right\rfloor$：$1 \sim n'$ 中 $d$ 的倍數個數；取值只有 $O(\sqrt{n})$ 種，可以用整除分塊
+\end{itemize}
+
+% ================= 陣列互質對 =================
+$$
+\sum\limits_{i<j} [\gcd(a_i,a_j)=1] = \sum\limits_{d=1}^{V} \mu(d) \binom{c(d)}{2}
+$$
+
+\begin{itemize}
+    \item $V$：陣列中的最大值
+    \item $c(d)$：陣列中能被 $d$ 整除的元素個數
+\end{itemize}
+
+% ================= gcd 求和 =================
+$$
+\sum\limits_{i=1}^{n} \sum\limits_{j=1}^{m} \gcd(i,j)
+= \sum\limits_{d=1}^{\min(n,m)} \varphi(d) \left\lfloor \frac{n}{d} \right\rfloor \left\lfloor \frac{m}{d} \right\rfloor
+$$
+
+\begin{itemize}
+    \item $\varphi(d)$：歐拉函數，$1 \sim d$ 中與 $d$ 互質的數的個數
+    \item 推導依據：$\gcd(i,j) = \sum_{d \mid \gcd(i,j)} \varphi(d)$
+\end{itemize}

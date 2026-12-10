@@ -1,0 +1,66 @@
+% ================= 圓方樹的定義 =================
+\begin{itemize}
+    \item 圓點：原圖的每個點 $v \in V$ 對應一個圓點，編號 $1 \sim n$
+    \item 方點：原圖的每個點雙連通分量 $B$ 對應一個方點，編號從 $n+1$ 開始
+    \item 邊：方點 $B$ 連向它所含的每個圓點 $v \in B$
+    \item 樹上只有「圓點—方點」的邊，沒有「圓點—圓點」或「方點—方點」的邊
+\end{itemize}
+% ================= 節點總數 =================
+$$
+|V_T| = n + (\text{點雙數量}) \le 2n - 1
+$$
+\begin{itemize}
+    \item $|V_T|$：圓方樹的節點總數
+    \item 每個點雙至少有 $2$ 個點，所以方點數量不超過 $n - 1$，陣列開 $2N$ 就夠用
+\end{itemize}
+% ================= 割點判定 =================
+$$
+v \text{ 是割點} \iff \deg_T(v) \ge 2
+$$
+\begin{itemize}
+    \item $\deg_T(v)$：圓點 $v$ 在圓方樹上的度數，也就是 $v$ 屬於幾個點雙
+    \item 非割點恰好屬於一個點雙；孤立點不屬於任何點雙，度數為 $0$
+\end{itemize}
+% ================= 必經點 =================
+$$
+\text{Must}(a,b) = \{\, v \mid v \text{ 是圓點，且 } v \text{ 在樹上路徑 } a \leadsto b \text{ 上} \,\}
+$$
+\begin{itemize}
+    \item $\text{Must}(a,b)$：原圖中 $a$ 到 $b$ 的所有簡單路徑都會經過的點（含 $a$、$b$）
+    \item 樹上路徑一定圓方交替，所以 $a$、$b$ 的樹上距離 $\text{dist}_T(a,b)$ 一定是偶數
+\end{itemize}
+% ================= 必經點數量 =================
+$$
+|\text{Must}(a,b)| - 2 = \frac{\text{dist}_T(a,b)}{2} - 1
+$$
+$$
+\text{dist}_T(a,b) = \text{dep}(a) + \text{dep}(b) - 2\,\text{dep}(\text{lca}(a,b))
+$$
+\begin{itemize}
+    \item 等號左邊：不含 $a$、$b$ 本身的必經點數量（$a \ne b$ 且連通）
+    \item $\text{dep}(x)$：$x$ 在圓方樹上的深度
+    \item $\text{lca}(a,b)$：$a$ 與 $b$ 在圓方樹上的最近公共祖先
+\end{itemize}
+% ================= 可經過點數（權值技巧） =================
+$$
+w(x) =
+\begin{cases}
+    |B|, & x \text{ 是方點，對應點雙 } B \\
+    -1,  & x \text{ 是圓點}
+\end{cases}
+$$
+$$
+\text{Pass}(a,b) = \sum\limits_{x \in \text{path}_T(a,b)} w(x) + 2
+$$
+\begin{itemize}
+    \item $|B|$：點雙 $B$ 含有的點數
+    \item $\text{Pass}(a,b)$：原圖中 $a$ 到 $b$ 的某條簡單路徑可以經過的點數（含 $a$、$b$）
+    \item 相鄰方點共用的割點會被重複計算，用圓點權值 $-1$ 扣掉；端點 $a$、$b$ 也被扣掉了，所以最後要 $+2$
+\end{itemize}
+% ================= 特殊情況 =================
+\begin{itemize}
+    \item 只有一條邊相連的兩點 $\{u,v\}$，自成一個大小為 $2$ 的點雙，對應一個方點
+    \item 孤立點在樹上是一個單獨的圓點，不連到任何方點
+    \item 原圖不連通時，圓方樹是森林，每個連通塊各自形成一棵樹
+    \item 重邊不影響點雙，建樹時不需要特別處理
+\end{itemize}
