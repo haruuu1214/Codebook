@@ -1,4 +1,4 @@
-// MIN LeeChao Segment Tree
+// MIN LiChao Segment Tree
 struct line {
 	int m, k;
 	line *lc, *rc;
@@ -13,9 +13,9 @@ struct line {
 		if (!rc) rc = new line();
 	}
 };
-struct Lee_Chao {
+struct LiChao {
 	line* root;
-	Lee_Chao() : root(new line()) {}
+	LiChao() : root(new line()) {}
 	void update(line* node, int l, int r, line add) {
 		if (l == r) {
 			if (add.calc(l) < node->calc(l)) {
@@ -41,7 +41,7 @@ struct Lee_Chao {
 		}
 	}
 	int query(line* node, int l, int r, int x) {
-		if (node->k == INT_MAX) return INT_MAX;
+		if (!node) return INT_MAX;
 		if (l == r) return node->calc(x);
 		int mid = (l + r) >> 1;
 		if (x <= mid)
@@ -49,6 +49,4 @@ struct Lee_Chao {
 		else
 			return min(node->calc(x), query(node->rc, mid + 1, r, x));
 	}
-	void update(line l) { update(root, 1, N, l); }
-	int query(int x) { return query(root, 1, N, x); }
 };
