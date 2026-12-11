@@ -48,7 +48,7 @@ def PrepareFileDict(CurPath):
 def texCodeGen(out, FileDict):
     for key in sorted(FileDict.keys()):
         out.write("\\section{" + key + "}\n")
-        for (file_extension, name, path) in FileDict[key]:
+        for (file_extension, name, path) in sorted(FileDict[key], key=lambda f: (f[1].lower(), f[0])):
             out.write(
                 "  \\" + RequireOptionDict[file_extension] + "{" + name + "}{" + path + "}\n")
 
