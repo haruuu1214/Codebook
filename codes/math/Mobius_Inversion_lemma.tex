@@ -1,0 +1,55 @@
+% ================= 推導流程 =================
+$$
+[\gcd(i,j)=1] = \sum\limits_{d \mid \gcd(i,j)} \mu(d)
+= \sum\limits_{d} [d \mid i \wedge d \mid j]\, \mu(d)
+$$
+
+\begin{enumerate}
+    \item 代入：$[\gcd=1] \to \sum\limits_{d \mid \gcd} \mu(d)$
+    \item 拆條件：$d \mid \gcd(x,y) \iff d \mid x \wedge d \mid y$
+    \item 換序：把 $\sum\limits_{d}$ 提到最外層
+    \item 內層 $=$ $d$ 的倍數個數
+    \item $\gcd(i,j)=k$：令 $N=\lfloor n/k \rfloor,\ M=\lfloor m/k \rfloor$，化為 $\gcd=1$
+    \item 出現 $pd$ 或 $dk$：令 $T=pd$，改枚舉 $T$
+\end{enumerate}
+
+% ================= 內層：連續範圍 =================
+$$
+\sum\limits_{i=1}^{N} [d \mid i] = \left\lfloor \frac{N}{d} \right\rfloor
+\ \Rightarrow\
+\sum\limits_{d} \mu(d) \left\lfloor \frac{N}{d} \right\rfloor \left\lfloor \frac{M}{d} \right\rfloor
+$$
+
+\begin{itemize}
+    \item 整除分塊，單次詢問 $O(\sqrt{n})$，需要 $\mu$ 的前綴和
+\end{itemize}
+
+% ================= 內層：給定陣列 =================
+$$
+cnt[d] = \sum\limits_{k \ge 1} freq[kd]
+\ \Rightarrow\
+\sum\limits_{d} \mu(d) \binom{cnt[d]}{2}
+$$
+
+\begin{itemize}
+    \item 時間 $O(M \log M)$
+    \item 非空子集：把 $\binom{cnt[d]}{2}$ 換成 $2^{cnt[d]}-1$
+\end{itemize}
+
+% ================= 乘積 T = pd =================
+$$
+\sum\limits_{p \text{ 質數}} \sum\limits_{d} \mu(d) \left\lfloor \frac{n}{pd} \right\rfloor \left\lfloor \frac{m}{pd} \right\rfloor
+= \sum\limits_{T} \left\lfloor \frac{n}{T} \right\rfloor \left\lfloor \frac{m}{T} \right\rfloor g(T),
+\quad g(T) = \sum\limits_{p \mid T} \mu\!\left(\frac{T}{p}\right)
+$$
+
+\begin{itemize}
+    \item $g$ 用篩預處理，再做前綴和
+\end{itemize}
+
+% ================= 「恰好」難算、「至少」好算 =================
+$$
+F(g) = \sum\limits_{g \mid d} f(d)
+\iff
+f(g) = \sum\limits_{g \mid d} \mu\!\left(\frac{d}{g}\right) F(d)
+$$
